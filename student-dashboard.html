@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Smart Hostel</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="student-styles.css">
+    <link rel="stylesheet" href="fix-interactions.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-building"></i>
+                <span>Smart Hostel</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#dashboard" class="nav-link active">Dashboard</a></li>
+                <li><a href="#profile" class="nav-link">My Profile</a></li>
+                <li><a href="#payments" class="nav-link">Payments</a></li>
+                <li><a href="#maintenance" class="nav-link">Maintenance</a></li>
+                <li><a href="#notices" class="nav-link">Notices</a></li>
+            </ul>
+            <div class="nav-profile">
+                <img src="https://via.placeholder.com/40" alt="Student" class="profile-img">
+                <span id="studentName">Student</span>
+                <div class="profile-dropdown">
+                    <i class="fas fa-chevron-down"></i>
+                    <div class="dropdown-menu">
+                        <a href="#" onclick="showProfile()"><i class="fas fa-user"></i> Profile</a>
+                        <a href="#" onclick="showSettings()"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <div class="section-header">
+                <h1>Student Dashboard</h1>
+                <p id="welcomeMessage">Welcome back!</p>
+            </div>
+            
+            <!-- Quick Info Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Room Number</h3>
+                        <p class="stat-number" id="roomNumber">-</p>
+                        <span class="stat-change neutral">Current Room</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Check-in Date</h3>
+                        <p class="stat-number" id="checkInDate">-</p>
+                        <span class="stat-change neutral">Joined</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Pending Dues</h3>
+                        <p class="stat-number" id="pendingDues">₹0</p>
+                        <span class="stat-change" id="duesStatus">Up to date</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>My Requests</h3>
+                        <p class="stat-number" id="maintenanceCount">0</p>
+                        <span class="stat-change neutral">Active requests</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Grid -->
+            <div class="dashboard-grid">
+                <div class="recent-activities">
+                    <h3>Recent Activities</h3>
+                    <div class="activity-list" id="recentActivities">
+                        <!-- Activities will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <h3>Quick Actions</h3>
+                    <div class="action-buttons">
+                        <button class="action-btn" onclick="showMaintenanceModal()">
+                            <i class="fas fa-tools"></i>
+                            Report Issue
+                        </button>
+                        <button class="action-btn" onclick="showPaymentHistory()">
+                            <i class="fas fa-history"></i>
+                            Payment History
+                        </button>
+                        <button class="action-btn" onclick="showProfile()">
+                            <i class="fas fa-user-edit"></i>
+                            Update Profile
+                        </button>
+                        <button class="action-btn" onclick="showNotices()">
+                            <i class="fas fa-bell"></i>
+                            View Notices
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="section">
+            <div class="section-header">
+                <h1>My Profile</h1>
+                <button class="btn-primary" onclick="editProfile()">
+                    <i class="fas fa-edit"></i> Edit Profile
+                </button>
+            </div>
+            
+            <div class="profile-container">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <img src="https://via.placeholder.com/120" alt="Student Photo" id="profilePhoto">
+                            <button class="change-photo-btn" onclick="changePhoto()">
+                                <i class="fas fa-camera"></i>
+                            </button>
+                        </div>
+                        <div class="profile-info">
+                            <h2 id="profileName">Student Name</h2>
+                            <p id="profileId">Student ID</p>
+                            <span class="status-badge status-active" id="profileStatus">Active</span>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-details">
+                        <div class="detail-group">
+                            <div class="detail-item">
+                                <label>Email</label>
+                                <span id="profileEmail">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Phone</label>
+                                <span id="profilePhone">-</span>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-group">
+                            <div class="detail-item">
+                                <label>Room Number</label>
+                                <span id="profileRoom">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Check-in Date</label>
+                                <span id="profileCheckIn">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Payments Section -->
+        <section id="payments" class="section">
+            <div class="section-header">
+                <h1>Payment History</h1>
+            </div>
+            
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Method</th>
+                            <th>Status</th>
+                            <th>Receipt</th>
+                        </tr>
+                    </thead>
+                    <tbody id="paymentsTableBody">
+                        <!-- Payment data will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Maintenance Section -->
+        <section id="maintenance" class="section">
+            <div class="section-header">
+                <h1>My Maintenance Requests</h1>
+                <button class="btn-primary" onclick="showMaintenanceModal()">
+                    <i class="fas fa-plus"></i> New Request
+                </button>
+            </div>
+            
+            <div class="maintenance-grid" id="maintenanceGrid">
+                <!-- Maintenance cards will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Notices Section -->
+        <section id="notices" class="section">
+            <div class="section-header">
+                <h1>Notices & Announcements</h1>
+            </div>
+            
+            <div class="notices-container" id="noticesContainer">
+                <!-- Notices will be populated by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Maintenance Request Modal -->
+    <div id="maintenanceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Report Maintenance Issue</h2>
+                <span class="close" onclick="closeModal('maintenanceModal')">&times;</span>
+            </div>
+            <form class="modal-form" id="maintenanceForm">
+                <div class="form-group">
+                    <label>Issue Type</label>
+                    <select name="issueType" required>
+                        <option value="">Select Issue</option>
+                        <option value="electrical">Electrical</option>
+                        <option value="plumbing">Plumbing</option>
+                        <option value="furniture">Furniture</option>
+                        <option value="cleaning">Cleaning</option>
+                        <option value="ac">Air Conditioning</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="description" rows="4" placeholder="Please describe the issue in detail..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Priority</label>
+                    <select name="priority" required>
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                        <option value="urgent">Urgent</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('maintenanceModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Submit Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="student-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setup Demo Data - Smart Hostel</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .success {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .error {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        #log {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            border-radius: 5px;
+            max-height: 400px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Setup Demo Data</h1>
+        <p>This will add sample students, rooms, and other data to your Firebase database for testing the login system.</p>
+        
+        <button onclick="setupDemoData()">Setup Demo Data</button>
+        <button onclick="clearLog()">Clear Log</button>
+        
+        <div id="log"></div>
+    </div>
+
+    <script type="module">
+        import { db } from './firebase-config.js';
+        import { 
+            collection, 
+            addDoc, 
+            serverTimestamp 
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const logDiv = document.getElementById('log');
+
+        function log(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = document.createElement('div');
+            logEntry.innerHTML = `<span style="color: #666;">[${timestamp}]</span> <span class="${type}">${message}</span>`;
+            logDiv.appendChild(logEntry);
+            logDiv.scrollTop = logDiv.scrollHeight;
+            console.log(message);
+        }
+
+        async function setupDemoData() {
+            try {
+                log('🚀 Starting demo data setup...');
+                
+                // Sample students with passwords
+                const students = [
+                    {
+                        name: 'Rahul Kumar',
+                        room: '101',
+                        contact: '9876543210',
+                        email: 'rahul@example.com',
+                        status: 'active',
+                        checkIn: '2024-01-15',
+                        password: '123456' // Default password
+                    },
+                    {
+                        name: 'Priya Singh',
+                        room: '102',
+                        contact: '9876543211',
+                        email: 'priya@example.com',
+                        status: 'active',
+                        checkIn: '2024-01-20',
+                        password: '123456'
+                    },
+                    {
+                        name: 'Amit Patel',
+                        room: '103',
+                        contact: '9876543212',
+                        email: 'amit@example.com',
+                        status: 'active',
+                        checkIn: '2024-02-01',
+                        password: '123456'
+                    },
+                    {
+                        name: 'Sneha Sharma',
+                        room: '104',
+                        contact: '9876543213',
+                        email: 'sneha@example.com',
+                        status: 'active',
+                        checkIn: '2024-02-10',
+                        password: '123456'
+                    },
+                    {
+                        name: 'Vikash Gupta',
+                        room: '105',
+                        contact: '9876543214',
+                        email: 'vikash@example.com',
+                        status: 'active',
+                        checkIn: '2024-02-15',
+                        password: '123456'
+                    }
+                ];
+
+                // Add students
+                log('👥 Adding students...');
+                for (const student of students) {
+                    const docRef = await addDoc(collection(db, 'students'), {
+                        ...student,
+                        createdAt: serverTimestamp()
+                    });
+                    log(`✅ Added student: ${student.name} (ID: ${docRef.id})`);
+                }
+
+                // Sample rooms
+                const rooms = [
+                    { number: '101', type: 'single', rent: 8000, status: 'occupied', student: 'Rahul Kumar' },
+                    { number: '102', type: 'single', rent: 8000, status: 'occupied', student: 'Priya Singh' },
+                    { number: '103', type: 'double', rent: 6000, status: 'occupied', student: 'Amit Patel' },
+                    { number: '104', type: 'single', rent: 8000, status: 'occupied', student: 'Sneha Sharma' },
+                    { number: '105', type: 'double', rent: 6000, status: 'occupied', student: 'Vikash Gupta' },
+                    { number: '106', type: 'single', rent: 8000, status: 'available', student: null },
+                    { number: '107', type: 'double', rent: 6000, status: 'available', student: null },
+                    { number: '108', type: 'triple', rent: 5000, status: 'maintenance', student: null }
+                ];
+
+                // Add rooms
+                log('🏠 Adding rooms...');
+                for (const room of rooms) {
+                    const docRef = await addDoc(collection(db, 'rooms'), {
+                        ...room,
+                        createdAt: serverTimestamp()
+                    });
+                    log(`✅ Added room: ${room.number} (${room.type})`);
+                }
+
+                // Sample payments
+                const payments = [
+                    {
+                        student: 'Rahul Kumar',
+                        room: '101',
+                        amount: 8000,
+                        date: '2024-03-01',
+                        status: 'paid',
+                        method: 'upi'
+                    },
+                    {
+                        student: 'Priya Singh',
+                        room: '102',
+                        amount: 8000,
+                        date: '2024-03-02',
+                        status: 'paid',
+                        method: 'card'
+                    },
+                    {
+                        student: 'Amit Patel',
+                        room: '103',
+                        amount: 6000,
+                        date: '2024-03-03',
+                        status: 'paid',
+                        method: 'cash'
+                    }
+                ];
+
+                // Add payments
+                log('💳 Adding payments...');
+                for (const payment of payments) {
+                    const docRef = await addDoc(collection(db, 'payments'), {
+                        ...payment,
+                        createdAt: serverTimestamp()
+                    });
+                    log(`✅ Added payment: ${payment.student} - ₹${payment.amount}`);
+                }
+
+                // Sample maintenance requests
+                const maintenance = [
+                    {
+                        room: '103',
+                        issue: 'plumbing',
+                        description: 'Tap is leaking in the bathroom',
+                        priority: 'medium',
+                        status: 'pending',
+                        date: '2024-03-10',
+                        studentName: 'Amit Patel'
+                    },
+                    {
+                        room: '105',
+                        issue: 'electrical',
+                        description: 'Light not working in the room',
+                        priority: 'high',
+                        status: 'in-progress',
+                        date: '2024-03-12',
+                        studentName: 'Vikash Gupta'
+                    }
+                ];
+
+                // Add maintenance requests
+                log('🔧 Adding maintenance requests...');
+                for (const request of maintenance) {
+                    const docRef = await addDoc(collection(db, 'maintenance'), {
+                        ...request,
+                        createdAt: serverTimestamp()
+                    });
+                    log(`✅ Added maintenance request: Room ${request.room} - ${request.issue}`);
+                }
+
+                log('🎉 Demo data setup completed successfully!');
+                log('');
+                log('📋 Login Credentials:');
+                log('👨‍💼 Admin Login:');
+                log('   Username: admin');
+                log('   Password: admin123');
+                log('');
+                log('👨‍🎓 Student Login (any of these):');
+                students.forEach(student => {
+                    log(`   Student ID: ${student.name} | Password: ${student.password}`);
+                });
+                log('');
+                log('🌐 You can now test the login system at: login.html');
+
+            } catch (error) {
+                log(`❌ Error setting up demo data: ${error.message}`, 'error');
+                console.error('Setup error:', error);
+            }
+        }
+
+        window.setupDemoData = setupDemoData;
+        window.clearLog = () => {
+            logDiv.innerHTML = '';
+        };
+    </script>
+</body>
+</html>

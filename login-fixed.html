@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Hostel Management - Login</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Background Animation */
+        .background-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .floating-shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .shape-1 {
+            width: 80px;
+            height: 80px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape-2 {
+            width: 120px;
+            height: 120px;
+            top: 20%;
+            right: 10%;
+            animation-delay: 1s;
+        }
+
+        .shape-3 {
+            width: 60px;
+            height: 60px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+                opacity: 0.7;
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+                opacity: 1;
+            }
+        }
+
+        /* Login Container */
+        .login-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 450px;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            z-index: 20;
+        }
+
+        /* Header */
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: #667eea;
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 0;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        /* Login Type Selector */
+        .login-type-selector {
+            display: flex;
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 30;
+        }
+
+        .type-btn {
+            flex: 1;
+            background: none;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #7f8c8d;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 31;
+            pointer-events: auto;
+        }
+
+        .type-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .type-btn:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .type-btn.active:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        /* Forms */
+        .login-form {
+            display: none;
+            position: relative;
+            z-index: 25;
+        }
+
+        .login-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 26;
+        }
+
+        .input-group {
+            position: relative;
+            display: flex;
+            align-items: center;
+            z-index: 27;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            color: #7f8c8d;
+            font-size: 1rem;
+            z-index: 28;
+            pointer-events: none;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            background: white;
+            position: relative;
+            z-index: 29;
+            pointer-events: auto;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .input-group input::placeholder {
+            color: #adb5bd;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            background: none;
+            border: none;
+            color: #7f8c8d;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 5px;
+            z-index: 30;
+            pointer-events: auto;
+        }
+
+        .toggle-password:hover {
+            color: #667eea;
+        }
+
+        /* Form Options */
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 25;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            color: #6c757d;
+            pointer-events: auto;
+        }
+
+        .remember-me input[type="checkbox"] {
+            margin-right: 8px;
+            pointer-events: auto;
+        }
+
+        .forgot-password {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            pointer-events: auto;
+        }
+
+        .forgot-password:hover {
+            color: #764ba2;
+        }
+
+        /* Login Button */
+        .login-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 25;
+            pointer-events: auto;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Loading Spinner */
+        .loading-spinner {
+            text-align: center;
+            padding: 20px;
+            display: none;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Footer */
+        .login-footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .login-footer p {
+            color: #6c757d;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            pointer-events: auto;
+        }
+
+        .footer-links a:hover {
+            color: #764ba2;
+        }
+
+        /* Notifications */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            z-index: 2000;
+            max-width: 350px;
+        }
+
+        .notification-success {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+        }
+
+        .notification-error {
+            background: linear-gradient(135deg, #dc3545, #e74c3c);
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .login-container {
+                padding: 10px;
+            }
+            
+            .login-card {
+                padding: 30px 25px;
+            }
+            
+            .type-btn span {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <!-- Logo and Title -->
+            <div class="login-header">
+                <div class="logo">
+                    <i class="fas fa-building"></i>
+                    <h1>Smart Hostel</h1>
+                </div>
+                <p class="subtitle">Management System</p>
+            </div>
+
+            <!-- Login Type Selection -->
+            <div class="login-type-selector">
+                <button class="type-btn active" data-type="admin" type="button">
+                    <i class="fas fa-user-shield"></i>
+                    <span>Admin Login</span>
+                </button>
+                <button class="type-btn" data-type="student" type="button">
+                    <i class="fas fa-user-graduate"></i>
+                    <span>Student Login</span>
+                </button>
+            </div>
+
+            <!-- Admin Login Form -->
+            <form id="adminLoginForm" class="login-form active">
+                <div class="form-group">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="adminUsername" name="username" placeholder="Admin Username" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="adminPassword" name="password" placeholder="Password" required>
+                        <button type="button" class="toggle-password" onclick="togglePassword('adminPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" name="remember">
+                        Remember me
+                    </label>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                </div>
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Login as Admin
+                </button>
+            </form>
+
+            <!-- Student Login Form -->
+            <form id="studentLoginForm" class="login-form">
+                <div class="form-group">
+                    <div class="input-group">
+                        <i class="fas fa-id-card"></i>
+                        <input type="text" id="studentId" name="studentId" placeholder="Student ID" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="studentPassword" name="password" placeholder="Password" required>
+                        <button type="button" class="toggle-password" onclick="togglePassword('studentPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" name="remember">
+                        Remember me
+                    </label>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                </div>
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Login as Student
+                </button>
+            </form>
+
+            <!-- Loading Spinner -->
+            <div id="loadingSpinner" class="loading-spinner">
+                <div class="spinner"></div>
+                <p>Authenticating...</p>
+            </div>
+
+            <!-- Footer -->
+            <div class="login-footer">
+                <p>&copy; 2024 Smart Hostel Management System</p>
+                <div class="footer-links">
+                    <a href="#" onclick="showHelp()">Help</a>
+                    <a href="#" onclick="showContact()">Contact</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Background Animation -->
+        <div class="background-animation">
+            <div class="floating-shape shape-1"></div>
+            <div class="floating-shape shape-2"></div>
+            <div class="floating-shape shape-3"></div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer"></div>
+
+    <script type="module">
+        console.log('Fixed login page loaded');
+
+        // Import Firebase modules
+        import { db } from './firebase-config.js';
+        import { 
+            collection, 
+            query, 
+            where, 
+            getDocs 
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // Default admin credentials
+        const ADMIN_CREDENTIALS = {
+            username: 'admin',
+            password: 'admin123'
+        };
+
+        // DOM Elements
+        const typeButtons = document.querySelectorAll('.type-btn');
+        const loginForms = document.querySelectorAll('.login-form');
+        const adminForm = document.getElementById('adminLoginForm');
+        const studentForm = document.getElementById('studentLoginForm');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+
+        console.log('Elements found:', {
+            typeButtons: typeButtons.length,
+            loginForms: loginForms.length,
+            adminForm: !!adminForm,
+            studentForm: !!studentForm
+        });
+
+        // Initialize
+        setupEventListeners();
+        checkExistingSession();
+
+        // Set up event listeners
+        function setupEventListeners() {
+            console.log('Setting up event listeners...');
+            
+            // Login type selector
+            typeButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    console.log('Type button clicked:', this.getAttribute('data-type'));
+                    const type = this.getAttribute('data-type');
+                    switchLoginType(type);
+                });
+            });
+
+            // Form submissions
+            if (adminForm) {
+                adminForm.addEventListener('submit', handleAdminLogin);
+                console.log('Admin form listener added');
+            }
+            
+            if (studentForm) {
+                studentForm.addEventListener('submit', handleStudentLogin);
+                console.log('Student form listener added');
+            }
+        }
+
+        // Switch between admin and student login
+        function switchLoginType(type) {
+            console.log('Switching to:', type);
+            
+            // Update buttons
+            typeButtons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-type') === type) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Update forms
+            loginForms.forEach(form => {
+                form.classList.remove('active');
+                if (form.id === `${type}LoginForm`) {
+                    form.classList.add('active');
+                }
+            });
+        }
+
+        // Handle admin login
+        async function handleAdminLogin(e) {
+            e.preventDefault();
+            console.log('Admin login submitted');
+            
+            const formData = new FormData(e.target);
+            const username = formData.get('username').trim();
+            const password = formData.get('password');
+            const remember = formData.get('remember');
+
+            if (!username || !password) {
+                showNotification('Please fill in all fields', 'error');
+                return;
+            }
+
+            showLoading(true);
+
+            try {
+                await new Promise(resolve => setTimeout(resolve, 1000));
+
+                if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+                    const sessionData = {
+                        userType: 'admin',
+                        username: username,
+                        loginTime: new Date().toISOString(),
+                        remember: remember ? true : false
+                    };
+
+                    if (remember) {
+                        localStorage.setItem('hostelSession', JSON.stringify(sessionData));
+                    } else {
+                        sessionStorage.setItem('hostelSession', JSON.stringify(sessionData));
+                    }
+
+                    showNotification('Login successful! Redirecting...', 'success');
+                    
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 1500);
+
+                } else {
+                    showNotification('Invalid username or password', 'error');
+                }
+
+            } catch (error) {
+                console.error('Admin login error:', error);
+                showNotification('Login failed. Please try again.', 'error');
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        // Handle student login
+        async function handleStudentLogin(e) {
+            e.preventDefault();
+            console.log('Student login submitted');
+            
+            const formData = new FormData(e.target);
+            const studentId = formData.get('studentId').trim();
+            const password = formData.get('password');
+            const remember = formData.get('remember');
+
+            if (!studentId || !password) {
+                showNotification('Please fill in all fields', 'error');
+                return;
+            }
+
+            showLoading(true);
+
+            try {
+                const studentsRef = collection(db, 'students');
+                const q = query(studentsRef, where('name', '==', studentId));
+                const querySnapshot = await getDocs(q);
+
+                if (querySnapshot.empty) {
+                    showNotification('Student ID not found', 'error');
+                    return;
+                }
+
+                const studentDoc = querySnapshot.docs[0];
+                const studentData = studentDoc.data();
+                const expectedPassword = studentData.password || '123456';
+                
+                if (password === expectedPassword) {
+                    const sessionData = {
+                        userType: 'student',
+                        studentId: studentDoc.id,
+                        studentData: studentData,
+                        loginTime: new Date().toISOString(),
+                        remember: remember ? true : false
+                    };
+
+                    if (remember) {
+                        localStorage.setItem('hostelSession', JSON.stringify(sessionData));
+                    } else {
+                        sessionStorage.setItem('hostelSession', JSON.stringify(sessionData));
+                    }
+
+                    showNotification(`Welcome ${studentData.name}! Redirecting...`, 'success');
+                    
+                    setTimeout(() => {
+                        window.location.href = 'student-dashboard.html';
+                    }, 1500);
+
+                } else {
+                    showNotification('Invalid password', 'error');
+                }
+
+            } catch (error) {
+                console.error('Student login error:', error);
+                showNotification('Login failed. Please check your connection and try again.', 'error');
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        // Check for existing session
+        function checkExistingSession() {
+            const sessionData = getSessionData();
+            
+            if (sessionData) {
+                const loginTime = new Date(sessionData.loginTime);
+                const now = new Date();
+                const hoursDiff = (now - loginTime) / (1000 * 60 * 60);
+                const maxHours = sessionData.remember ? 24 : 8;
+                
+                if (hoursDiff < maxHours) {
+                    if (sessionData.userType === 'admin') {
+                        window.location.href = 'index.html';
+                    } else if (sessionData.userType === 'student') {
+                        window.location.href = 'student-dashboard.html';
+                    }
+                } else {
+                    clearSession();
+                }
+            }
+        }
+
+        // Get session data
+        function getSessionData() {
+            const localSession = localStorage.getItem('hostelSession');
+            const sessionSession = sessionStorage.getItem('hostelSession');
+            
+            if (localSession) {
+                return JSON.parse(localSession);
+            } else if (sessionSession) {
+                return JSON.parse(sessionSession);
+            }
+            
+            return null;
+        }
+
+        // Clear session
+        function clearSession() {
+            localStorage.removeItem('hostelSession');
+            sessionStorage.removeItem('hostelSession');
+        }
+
+        // Show/hide loading spinner
+        function showLoading(show) {
+            const forms = document.querySelectorAll('.login-form');
+            
+            if (show) {
+                forms.forEach(form => form.style.display = 'none');
+                loadingSpinner.style.display = 'block';
+            } else {
+                loadingSpinner.style.display = 'none';
+                forms.forEach(form => {
+                    if (form.classList.contains('active')) {
+                        form.style.display = 'block';
+                    }
+                });
+            }
+        }
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            const container = document.getElementById('notificationContainer');
+            
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            container.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 4000);
+        }
+
+        // Toggle password visibility
+        window.togglePassword = function(inputId) {
+            const input = document.getElementById(inputId);
+            const button = input.parentElement.querySelector('.toggle-password i');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                button.classList.remove('fa-eye');
+                button.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                button.classList.remove('fa-eye-slash');
+                button.classList.add('fa-eye');
+            }
+        };
+
+        // Placeholder functions
+        window.showHelp = function() {
+            alert('Help: Admin login - admin/admin123, Student login - use any student name from demo data with password 123456');
+        };
+
+        window.showContact = function() {
+            alert('Contact: admin@smarthostel.com');
+        };
+    </script>
+</body>
+</html>

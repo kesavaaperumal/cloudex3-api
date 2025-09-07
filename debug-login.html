@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Login - Smart Hostel</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .debug-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .success { color: green; }
+        .error { color: red; }
+        .warning { color: orange; }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        input, select {
+            padding: 10px;
+            margin: 5px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            width: 200px;
+        }
+    </style>
+</head>
+<body>
+    <div class="debug-container">
+        <h1>Login Debug Tool</h1>
+        
+        <div class="test-section">
+            <h3>1. Basic HTML Elements Test</h3>
+            <input type="text" placeholder="Test input field" id="testInput">
+            <select id="testSelect">
+                <option>Test option 1</option>
+                <option>Test option 2</option>
+            </select>
+            <button onclick="testBasicElements()">Test Basic Elements</button>
+            <div id="basicTest"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>2. JavaScript Loading Test</h3>
+            <button onclick="testJavaScript()">Test JavaScript</button>
+            <div id="jsTest"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>3. Firebase Connection Test</h3>
+            <button onclick="testFirebase()">Test Firebase</button>
+            <div id="firebaseTest"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>4. Simple Login Test</h3>
+            <form id="simpleLoginForm">
+                <div>
+                    <label>Username:</label>
+                    <input type="text" name="username" placeholder="admin" required>
+                </div>
+                <div>
+                    <label>Password:</label>
+                    <input type="password" name="password" placeholder="admin123" required>
+                </div>
+                <button type="submit">Simple Login Test</button>
+            </form>
+            <div id="loginTest"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>5. Console Errors</h3>
+            <p>Open browser console (F12) and check for any red error messages.</p>
+            <button onclick="showConsoleInstructions()">Show Console Instructions</button>
+            <div id="consoleInstructions" style="display: none;">
+                <h4>How to check console:</h4>
+                <ol>
+                    <li>Press F12 (or right-click → Inspect)</li>
+                    <li>Click on "Console" tab</li>
+                    <li>Look for red error messages</li>
+                    <li>Copy any errors and share them</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>6. Direct Links</h3>
+            <a href="login.html" target="_blank">Open Original Login Page</a><br>
+            <a href="index.html" target="_blank">Open Admin Dashboard</a><br>
+            <a href="student-dashboard.html" target="_blank">Open Student Dashboard</a>
+        </div>
+    </div>
+
+    <script>
+        function testBasicElements() {
+            const input = document.getElementById('testInput');
+            const select = document.getElementById('testSelect');
+            const result = document.getElementById('basicTest');
+            
+            try {
+                input.value = 'Test successful!';
+                select.selectedIndex = 1;
+                result.innerHTML = '<span class="success">✅ Basic elements working!</span>';
+            } catch (error) {
+                result.innerHTML = '<span class="error">❌ Basic elements failed: ' + error.message + '</span>';
+            }
+        }
+
+        function testJavaScript() {
+            const result = document.getElementById('jsTest');
+            try {
+                const testArray = [1, 2, 3];
+                const testObject = { name: 'test' };
+                result.innerHTML = '<span class="success">✅ JavaScript working! Array: ' + testArray.join(',') + ', Object: ' + testObject.name + '</span>';
+            } catch (error) {
+                result.innerHTML = '<span class="error">❌ JavaScript failed: ' + error.message + '</span>';
+            }
+        }
+
+        async function testFirebase() {
+            const result = document.getElementById('firebaseTest');
+            result.innerHTML = '<span class="warning">🔄 Testing Firebase...</span>';
+            
+            try {
+                // Try to import Firebase
+                const { db } = await import('./firebase-config.js');
+                const { collection, getDocs } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+                
+                // Try to read from database
+                const studentsRef = collection(db, 'students');
+                const querySnapshot = await getDocs(studentsRef);
+                
+                result.innerHTML = '<span class="success">✅ Firebase working! Found ' + querySnapshot.size + ' students</span>';
+            } catch (error) {
+                result.innerHTML = '<span class="error">❌ Firebase failed: ' + error.message + '</span>';
+            }
+        }
+
+        function showConsoleInstructions() {
+            const instructions = document.getElementById('consoleInstructions');
+            instructions.style.display = instructions.style.display === 'none' ? 'block' : 'none';
+        }
+
+        // Simple login test
+        document.getElementById('simpleLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const result = document.getElementById('loginTest');
+            const formData = new FormData(e.target);
+            const username = formData.get('username');
+            const password = formData.get('password');
+            
+            if (username === 'admin' && password === 'admin123') {
+                result.innerHTML = '<span class="success">✅ Login credentials correct!</span>';
+                
+                // Try to set session and redirect
+                try {
+                    const sessionData = {
+                        userType: 'admin',
+                        username: username,
+                        loginTime: new Date().toISOString()
+                    };
+                    localStorage.setItem('hostelSession', JSON.stringify(sessionData));
+                    result.innerHTML += '<br><span class="success">✅ Session stored successfully!</span>';
+                    result.innerHTML += '<br><a href="index.html">Click here to go to admin dashboard</a>';
+                } catch (error) {
+                    result.innerHTML += '<br><span class="error">❌ Session storage failed: ' + error.message + '</span>';
+                }
+            } else {
+                result.innerHTML = '<span class="error">❌ Wrong credentials. Use admin/admin123</span>';
+            }
+        });
+
+        // Log page load
+        console.log('Debug page loaded successfully');
+        
+        // Test if we can access localStorage
+        try {
+            localStorage.setItem('test', 'working');
+            const test = localStorage.getItem('test');
+            console.log('localStorage test:', test);
+            localStorage.removeItem('test');
+        } catch (error) {
+            console.error('localStorage test failed:', error);
+        }
+    </script>
+</body>
+</html>

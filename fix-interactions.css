@@ -1,0 +1,187 @@
+/* CSS Fix for Interaction Issues */
+
+/* Ensure all interactive elements are clickable */
+button, 
+input, 
+select, 
+textarea, 
+a, 
+.nav-link,
+.type-btn,
+.login-btn,
+.btn-primary,
+.btn-secondary,
+.btn-edit,
+.btn-delete,
+.modal,
+.dropdown-menu,
+.profile-dropdown {
+    pointer-events: auto !important;
+    position: relative !important;
+    z-index: 999 !important;
+}
+
+/* Fix for form elements */
+.login-form,
+.modal-form,
+form {
+    pointer-events: auto !important;
+    position: relative !important;
+    z-index: 1000 !important;
+}
+
+/* Fix for input groups */
+.input-group,
+.form-group {
+    pointer-events: auto !important;
+    position: relative !important;
+    z-index: 1001 !important;
+}
+
+/* Fix for navigation */
+.navbar,
+.nav-container,
+.nav-menu,
+.nav-profile {
+    pointer-events: auto !important;
+    position: relative !important;
+    z-index: 1002 !important;
+}
+
+/* Fix for main content */
+.main-content,
+.section,
+.section.active {
+    pointer-events: auto !important;
+    position: relative !important;
+    z-index: 998 !important;
+}
+
+/* Fix for background elements */
+.background-animation,
+.floating-shape {
+    pointer-events: none !important;
+    z-index: 1 !important;
+}
+
+/* Fix for login container */
+.login-container,
+.login-card {
+    pointer-events: auto !important;
+    position: relative !important;
+    z-index: 1003 !important;
+}
+
+/* Fix for tables */
+.data-table,
+.data-table th,
+.data-table td,
+.data-table button {
+    pointer-events: auto !important;
+    position: relative !important;
+    z-index: 997 !important;
+}
+
+/* Fix for modals */
+.modal-content,
+.modal-header,
+.modal-body,
+.modal-footer {
+    pointer-events: auto !important;
+    position: relative !important;
+    z-index: 2000 !important;
+}
+
+/* Ensure text is selectable */
+input, 
+textarea, 
+select {
+    user-select: auto !important;
+    -webkit-user-select: auto !important;
+    -moz-user-select: auto !important;
+    -ms-user-select: auto !important;
+}
+
+/* Fix for hover effects */
+button:hover,
+.nav-link:hover,
+.type-btn:hover,
+a:hover {
+    pointer-events: auto !important;
+}
+
+/* Fix for focus states */
+input:focus,
+textarea:focus,
+select:focus,
+button:focus {
+    pointer-events: auto !important;
+    outline: 2px solid #667eea !important;
+    outline-offset: 2px !important;
+}
+
+/* Fix for disabled elements */
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+    pointer-events: none !important;
+    opacity: 0.6 !important;
+}
+
+/* Fix for loading states */
+.loading-spinner {
+    pointer-events: none !important;
+    z-index: 3000 !important;
+}
+
+/* Fix for notifications */
+.notification {
+    pointer-events: auto !important;
+    z-index: 4000 !important;
+}
+
+/* Additional safety measures */
+* {
+    box-sizing: border-box !important;
+}
+
+body {
+    overflow-x: hidden !important;
+}
+
+/* Fix for specific login elements */
+.login-type-selector .type-btn {
+    cursor: pointer !important;
+    pointer-events: auto !important;
+    z-index: 1004 !important;
+}
+
+.login-form input {
+    cursor: text !important;
+    pointer-events: auto !important;
+    z-index: 1005 !important;
+}
+
+.login-btn {
+    cursor: pointer !important;
+    pointer-events: auto !important;
+    z-index: 1006 !important;
+}
+
+/* Fix for admin dashboard elements */
+.stats-grid,
+.stat-card,
+.dashboard-grid {
+    pointer-events: auto !important;
+    z-index: 996 !important;
+}
+
+/* Fix for form controls in admin dashboard */
+.form-controls,
+.form-controls button,
+.form-controls input,
+.form-controls select {
+    pointer-events: auto !important;
+    z-index: 995 !important;
+}
